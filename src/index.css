@@ -1,0 +1,140 @@
+/* ---------- Variables ---------- */
+:root {
+  --bg: #ffffff;
+  --surface: #f4f6fb;
+  --text: #1d2433;
+  --muted: #5b6579;
+  --accent: #3b5bdb;
+  --accent-text: #ffffff;
+  --border: #dde2ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151c;
+    --surface: #1b202b;
+    --text: #e8ebf3;
+    --muted: #9aa3b8;
+    --accent: #7b93ff;
+    --accent-text: #12151c;
+    --border: #2a3140;
+  }
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; margin: 0 0 12px; }
+h2 { font-size: 1.6rem; margin: 0 0 16px; }
+p  { color: var(--muted); margin: 0 0 16px; }
+a  { color: var(--accent); }
+
+/* ---------- Layout ---------- */
+.container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+section { padding: 50px 0; }
+
+/* ---------- Header / Nav ---------- */
+header {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  z-index: 10;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 14px 0;
+}
+.logo { font-weight: 800; font-size: 1.3rem; color: var(--text); text-decoration: none; }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+nav ul a { color: var(--muted); text-decoration: none; font-weight: 500; padding: 4px 0; }
+nav ul a:hover,
+nav ul a.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+
+/* ---------- Hero ---------- */
+.hero { text-align: center; padding: 80px 0 50px; }
+.hero p { max-width: 560px; margin: 0 auto 24px; font-size: 1.1rem; }
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-text);
+  padding: 12px 26px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* ---------- Blog cards ---------- */
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.post {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.post .thumb { height: 140px; background: linear-gradient(135deg, var(--accent), var(--border)); }
+.post .body { padding: 18px; }
+.post .tag { font-size: 0.8rem; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+.post h3 { margin: 4px 0 8px; }
+.post p { margin: 0 0 10px; font-size: 0.95rem; }
+.post .meta { font-size: 0.8rem; color: var(--muted); }
+
+/* ---------- About ---------- */
+.about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: center; }
+.avatar {
+  width: 100%;
+  max-width: 220px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--border));
+  margin: 0 auto;
+}
+
+/* ---------- Contact form ---------- */
+form { display: grid; gap: 14px; max-width: 520px; }
+label { font-weight: 600; font-size: 0.9rem; }
+input, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  padding: 24px 20px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+/* ---------- Responsive (phones) ---------- */
+@media (max-width: 600px) {
+  .about-grid { grid-template-columns: 1fr; text-align: center; }
+  .hero { padding: 50px 0 30px; }
+  nav { justify-content: center; }
+}
